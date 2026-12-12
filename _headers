@@ -1,0 +1,20 @@
+# Cloudflare Pages response headers: https://developers.cloudflare.com/pages/configuration/headers/
+# index.html keeps Pages' default (revalidate every visit) so new deploys show up immediately.
+
+# Icon subsets: the file name changes if the icons change, so they never go stale.
+/fonts/*
+  Cache-Control: public, max-age=31536000, immutable
+
+# style.css / script.js are linked as ?v=<hash> (run tools/bump-versions.sh after editing them).
+# If a bump is forgotten, browsers still pick up the change within a day.
+/style.css
+  Cache-Control: public, max-age=86400, stale-while-revalidate=604800
+/script.js
+  Cache-Control: public, max-age=86400, stale-while-revalidate=604800
+
+# Rename an image when replacing it, or visitors may keep the old one for up to 30 days.
+/images/*
+  Cache-Control: public, max-age=2592000, stale-while-revalidate=604800
+
+/documents/*
+  Cache-Control: public, max-age=86400
